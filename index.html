@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Ghani’s software portfolio. Explore six working applications for education, creative work and automation. Live demos, source code and English and French guides."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="icon" href="mark.svg" />
+    <title>Ghani — Software &amp; automation</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="top"></div>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><img src="mark.svg" width="38" height="38" alt="" />Ghani</a
+        >
+        <nav>
+          <a href="#work" data-i="work">Work</a
+          ><a href="#about" data-i="about">About</a
+          ><a href="https://github.com/Ghaaani">GitHub ↗︎</a
+          ><button id="lang" lang="fr">FR</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="intro">
+        <div class="lede">
+          <div class="tag">
+            <i></i><span data-i="line">Ghani / Software developer</span>
+          </div>
+          <h1 id="title">Tools for learning<br />and <em>creating.</em></h1>
+          <p data-i="pitch">
+            I build software that helps people prepare lessons, design campaigns
+            and run a school. Try six projects directly in your browser.
+          </p>
+          <a href="#work" class="solid" data-i="explore">Explore projects ↓</a>
+        </div>
+        <div id="feature">
+          <a id="stage" href="https://ghaaani.github.io/creatorflow/"
+            ><img src="images/creatorflow.webp" alt="CreatorFlow"
+          /></a>
+          <div class="bar">
+            <a
+              id="featured"
+              aria-live="polite"
+              href="https://ghaaani.github.io/creatorflow/"
+              >CreatorFlow ↗︎</a
+            >
+            <div class="bar">
+              <small id="index">01 / 06</small
+              ><button id="prev" aria-label="Previous project">←</button
+              ><button id="next" aria-label="Next project">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="work">
+        <div class="bar top">
+          <h2 data-i="selected">Selected projects</h2>
+          <div id="filters"></div>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="about">
+        <div class="tag"><i></i><span data-i="about">About</span></div>
+        <div>
+          <h2 data-i="approach">I start with a task people repeat.</h2>
+          <p data-i="method">
+            Matching lesson files, reviewing a recording or taking attendance
+            can take longer than it should. I use Python, JavaScript and Laravel
+            to make these workflows easier to check and repeat.
+          </p>
+          <p data-i="note">
+            The demos run locally in your browser. Use sample content only. The
+            school and messaging projects use fictional data. You can read each
+            guide in English or French.
+          </p>
+          <a class="link" href="https://github.com/Ghaaani" data-i="github"
+            >View GitHub profile ↗︎</a
+          >
+        </div>
+      </section>
+      <noscript
+        >Enable JavaScript to view the full catalog.
+        <a href="https://github.com/Ghaaani">GitHub</a></noscript
+      >
+    </main>
+    <footer class="wrap bar">
+      <span>Ghani © 2026</span
+      ><a id="guide" href="https://github.com/Ghaaani/ghaaani.github.io"
+        >Portfolio code ↗︎</a
+      ><a href="#top" data-i="top">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="caseTitle" id="detail">
+      <div class="bar">
+        <div class="tag"><i></i><span data-i="study">Case study</span></div>
+        <form method="dialog">
+          <button id="close" aria-label="Close">×</button>
+        </form>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
