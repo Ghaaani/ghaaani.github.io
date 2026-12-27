@@ -114,6 +114,26 @@ const entries = [
       "Utilisez Fill unmarked, vérifiez l’absence puis annulez la saisie. Archivez et réactivez ST-101. Tous les dossiers et versements sont simulés.",
     ],
   },
+  {
+    name: "Laravel Storefront",
+    id: "siteweb-ecommerce",
+    tools: "Laravel · Blade · SQLite / MySQL",
+    group: 4,
+    shade: "#f0d3cb",
+    codeOnly: true,
+    en: [
+      "Browse a phone store, save favorites and test the checkout. First published in 2024 as a final-year project, redesigned in December 2026.",
+      "Shoppers need to find a product, keep a cart and order from a phone. The store owner needs to update products and follow orders without touching the code.",
+      "Search, category and sort order stay in the link, so a result can be shared. Each visitor has a separate cart. Admins manage products, categories, store information and orders. 35 automated tests cover these parts.",
+      "Install it with the guide, then add the same phone twice and check the quantity. Finish the demo checkout and find the order in the admin area. Products are examples and no money moves.",
+    ],
+    fr: [
+      "Parcourez une boutique de téléphones, gardez vos favoris et testez le paiement. Publiée en 2024 comme projet de fin d’études, redessinée en décembre 2026.",
+      "Le client veut trouver un produit, garder un panier et commander depuis son téléphone. Le gérant veut modifier les produits et suivre les commandes sans toucher au code.",
+      "La recherche, la catégorie et le tri restent dans le lien, qui peut donc être partagé. Chaque visiteur a son propre panier. L’administrateur gère produits, catégories, informations et commandes. 35 tests automatisés couvrent ces parties.",
+      "Installez la boutique avec le guide, ajoutez deux fois le même téléphone et vérifiez la quantité. Terminez la commande de démonstration et retrouvez-la dans l’administration. Les produits sont des exemples et aucun paiement n’est réel.",
+    ],
+  },
 ];
 const copy = {
   en: {
@@ -122,17 +142,17 @@ const copy = {
     line: "Ghani / Software developer",
     title: "Tools for learning<br>and <em>creating.</em>",
     pitch:
-      "I build software that helps people prepare lessons, design campaigns and run a school. Try six projects directly in your browser.",
+      "I build software that helps people prepare lessons, design campaigns, run a school and sell online. Explore seven projects, and try six directly in your browser.",
     explore: "Explore projects ↓",
     selected: "Selected projects",
     approach: "I start with a task people repeat.",
     method:
       "Matching lesson files, reviewing a recording or taking attendance can take longer than it should. I use Python, JavaScript and Laravel to make these workflows easier to check and repeat.",
-    note: "The demos run locally in your browser. Use sample content only. The school and messaging projects use fictional data. You can read each guide in English or French.",
+    note: "The demos run locally in your browser. Use sample content only. The school and messaging projects use fictional data. The store runs from its source code, with a guide in English. The other guides are in English and French.",
     github: "View GitHub profile ↗︎",
     top: "Back to top ↑",
     study: "Case study",
-    categories: ["All", "Creative", "Automation", "Education"],
+    categories: ["All", "Creative", "Automation", "Education", "E-commerce"],
     demo: "Live demo ↗︎",
     code: "Source ↗︎",
     labels: ["The problem", "How it works", "Try it"],
@@ -146,17 +166,17 @@ const copy = {
     line: "Ghani / Développeur logiciel",
     title: "Des outils pour<br><em>apprendre et créer.</em>",
     pitch:
-      "Je crée des logiciels pour préparer des cours, concevoir des campagnes et gérer une école. Testez six projets dans votre navigateur.",
+      "Je crée des logiciels pour préparer des cours, concevoir des campagnes, gérer une école et vendre en ligne. Découvrez sept projets, dont six à tester dans votre navigateur.",
     explore: "Explorer les projets ↓",
     selected: "Mes projets",
     approach: "Je pars d’une tâche répétitive.",
     method:
       "Associer des fichiers de cours, parcourir un enregistrement ou faire l’appel prend du temps. Avec Python, JavaScript et Laravel, je rends ces opérations plus simples à répéter et à vérifier.",
-    note: "Les démos fonctionnent dans votre navigateur. Utilisez uniquement des exemples fictifs. Les outils de gestion scolaire et de messagerie contiennent des données de démonstration. Chaque guide est disponible en français et en anglais.",
+    note: "Les démos fonctionnent dans votre navigateur. Utilisez uniquement des exemples fictifs. Les outils de gestion scolaire et de messagerie contiennent des données de démonstration. La boutique s’installe depuis son code, avec un guide en anglais. Les autres guides sont en français et en anglais.",
     github: "Voir le profil GitHub ↗︎",
     top: "Haut de page ↑",
     study: "Étude de cas",
-    categories: ["Tous", "Création", "Automatisation", "Éducation"],
+    categories: ["Tous", "Création", "Automatisation", "Éducation", "E-commerce"],
     demo: "Démo ↗︎",
     code: "Code ↗︎",
     labels: ["Le problème", "La solution", "À essayer"],
@@ -169,9 +189,12 @@ let lang =
     new URLSearchParams(location.search).get("lang") === "fr" ? "fr" : "en",
   filter = 0,
   project = 0;
-const url = (p) => "https://ghaaani.github.io/" + p.id + "/";
 const repo = (p) => "https://github.com/Ghaaani/" + p.id;
+const url = (p) =>
+  p.codeOnly ? repo(p) : "https://ghaaani.github.io/" + p.id + "/";
+const action = (p) => copy[lang][p.codeOnly ? "code" : "demo"];
 function guide(p) {
+  if (p.codeOnly) return repo(p) + "/blob/main/README.md";
   const suffix =
     p.id === "epg-course-automation"
       ? lang === "en"
@@ -183,11 +206,10 @@ function guide(p) {
   return repo(p) + "/blob/main/README" + suffix + ".md";
 }
 const links = (p) =>
+  (p.codeOnly
+    ? ""
+    : '<a href="' + url(p) + '">' + copy[lang].demo + "</a>") +
   '<a href="' +
-  url(p) +
-  '">' +
-  copy[lang].demo +
-  '</a><a href="' +
   repo(p) +
   '">' +
   copy[lang].code +
@@ -197,7 +219,7 @@ function feature() {
   $("stage").style.setProperty("--shade", item.shade);
   $("stage").href = $("featured").href = url(item);
   $("stage").firstElementChild.src = "images/" + item.id + ".webp";
-  $("stage").firstElementChild.alt = item.name + " · " + copy[lang].demo;
+  $("stage").firstElementChild.alt = item.name + " · " + action(item);
   $("featured").textContent = item.name + " ↗︎";
   $("index").textContent =
     String(project + 1).padStart(2, "0") +
@@ -231,7 +253,7 @@ function catalog() {
           '.webp" alt="' +
           p.name +
           " · " +
-          t.demo +
+          action(p) +
           '"></a><div class="tech">' +
           p.tools +
           "</div><h3>" +

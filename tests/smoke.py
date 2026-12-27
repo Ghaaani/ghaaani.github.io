@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080/")
-    page.wait_for_function('document.querySelectorAll("article").length===6')
+    page.wait_for_function('document.querySelectorAll("article").length===7')
     assert page.evaluate(
         "Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)"
     )
@@ -33,13 +33,17 @@ with sync_playwright() as pw:
     assert "Course" in text("#featured")
     click("#prev")
     assert "CreatorFlow" in text("#featured")
-    for i in range(6):
+    for i in range(7):
         click('[data-case="' + str(i) + '"]')
         assert page.locator("#detail").is_visible()
-        assert page.locator("#inside a").count() == 3
+        assert page.locator("#inside a").count() == (2 if i == 6 else 3)
         page.keyboard.press("Escape")
     click('[data-group="3"]')
     assert page.locator("article").count() == 2
+    click('[data-group="4"]')
+    assert page.locator("article").count() == 1
+    hrefs = page.eval_on_selector_all("article a", "a=>a.map(x=>x.href)")
+    assert set(hrefs) == {"https://github.com/Ghaaani/siteweb-ecommerce"}
     click("#lang")
     assert "Éducation" in text("#filters")
     click('[data-group="0"]')

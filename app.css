@@ -355,6 +355,25 @@ body:has(dialog[open]) {
   padding-top: 18px;
   border-top: 1px solid var(--hair);
 }
+@media (min-width: 721px) {
+  article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 4%;
+  }
+  article:last-child:nth-child(odd) .cover {
+    grid-row: 1 / -1;
+  }
+  article:last-child:nth-child(odd) .links {
+    margin-top: 0;
+    align-self: start;
+  }
+  article:last-child:nth-child(odd) .tech {
+    align-self: end;
+  }
+}
 @media (max-width: 990px) {
   #cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
